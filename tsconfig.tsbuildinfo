@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/header.tsx","./src/hooks/usewallet.ts","./src/lib/stellar.ts"],"version":"6.0.2"}
