@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import BalanceDisplay from './components/BalanceDisplay'
+import SendPaymentForm from './components/SendPaymentForm'
 import { useWallet } from './hooks/useWallet'
 
 function App() {
@@ -23,6 +24,10 @@ function App() {
         {wallet.isConnected ? (
           <div className="space-y-6">
             <BalanceDisplay balance={wallet.balance} />
+            <SendPaymentForm
+              onSend={async () => {}}
+              isLoading={false}
+            />
           </div>
         ) : (
           <p className="text-center text-gray-400">
