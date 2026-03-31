@@ -78,17 +78,29 @@ Automated screenshot capture is available via Playwright:
 
 ![Wallet Disconnected](screenshots/wallet-disconnected.png)
 
-### Wallet Connected
+### Freighter Connection Request
+
+![Freighter Connection Request](screenshots/freighter-connection-request.png)
+
+### Wallet Connected with Balance
 
 ![Wallet Connected](screenshots/wallet-connected.png)
 
-### Send Payment
+### Send Payment Form
 
 ![Send Payment](screenshots/send-payment.png)
 
-### Transaction Success
+### Freighter Transaction Confirmation
+
+![Freighter Confirm Transaction](screenshots/freighter-confirm-transaction.png)
+
+### Transaction Successful
 
 ![Transaction Success](screenshots/transaction-success.png)
+
+### Stellar Expert Verification
+
+![Stellar Expert](screenshots/stellar-expert-verification.png)
 
 ## License
 
