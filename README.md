@@ -1,70 +1,77 @@
-# Getting Started with Create React App
+# Stellar Connect Wallet
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Simple Payment dApp built on Stellar Testnet with Freighter wallet integration.
 
-## Available Scripts
+Built for [Rise In - Stellar Journey to Mastery](https://www.risein.com/) - Level 1 White Belt.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Connect and disconnect Freighter wallet
+- View XLM balance on Testnet
+- Send XLM payments to any Testnet address
+- Transaction confirmation with hash and Stellar Expert link
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- @stellar/stellar-sdk v15
+- @stellar/freighter-api v6
 
-### `npm test`
+## Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [Node.js](https://nodejs.org/) (v18+)
+- [pnpm](https://pnpm.io/)
+- [Freighter Wallet](https://www.freighter.app/) browser extension
+- Freighter configured to **Testnet**
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone the repository:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   git clone https://github.com/akawolfcito/stellar-connect-wallet.git
+   cd stellar-connect-wallet
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Install dependencies:
 
-### `npm run eject`
+   ```bash
+   pnpm install
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Start the development server:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ```bash
+   pnpm dev
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+4. Open `http://localhost:5173` in your browser.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Funding Your Testnet Account
 
-## Learn More
+Use the [Stellar Friendbot](https://friendbot.stellar.org/?addr=YOUR_PUBLIC_KEY) to fund your testnet account with 10,000 XLM.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Screenshots
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Wallet Disconnected
 
-### Code Splitting
+![Wallet Disconnected](screenshots/wallet-disconnected.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Wallet Connected
 
-### Analyzing the Bundle Size
+![Wallet Connected](screenshots/wallet-connected.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Send Payment
 
-### Making a Progressive Web App
+![Send Payment](screenshots/send-payment.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Transaction Success
 
-### Advanced Configuration
+![Transaction Success](screenshots/transaction-success.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## License
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
