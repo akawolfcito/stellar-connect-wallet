@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Header from './components/Header'
 import BalanceDisplay from './components/BalanceDisplay'
 import SendPaymentForm from './components/SendPaymentForm'
+import TransactionResult from './components/TransactionResult'
 import { useWallet } from './hooks/useWallet'
 import { sendPayment } from './lib/stellar'
 
@@ -13,7 +14,7 @@ interface TransactionStatus {
 
 function App() {
   const wallet = useWallet()
-  const [_txStatus, setTxStatus] = useState<TransactionStatus | null>(null)
+  const [txStatus, setTxStatus] = useState<TransactionStatus | null>(null)
   const [isSending, setIsSending] = useState(false)
 
   const handleSend = async (destination: string, amount: string) => {
@@ -61,6 +62,14 @@ function App() {
           <div className="space-y-6">
             <BalanceDisplay balance={wallet.balance} />
             <SendPaymentForm onSend={handleSend} isLoading={isSending} />
+            {txStatus && (
+              <TransactionResult
+                hash={txStatus.hash}
+                success={txStatus.success}
+                error={txStatus.error}
+                onDismiss={() => setTxStatus(null)}
+              />
+            )}
           </div>
         ) : (
           <p className="text-center text-gray-400">
