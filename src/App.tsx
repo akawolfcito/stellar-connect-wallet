@@ -1,10 +1,46 @@
+import { useState } from 'react'
 import Header from './components/Header'
 import BalanceDisplay from './components/BalanceDisplay'
 import SendPaymentForm from './components/SendPaymentForm'
 import { useWallet } from './hooks/useWallet'
+import { sendPayment } from './lib/stellar'
+
+interface TransactionStatus {
+  hash: string | null
+  success: boolean
+  error: string | null
+}
 
 function App() {
   const wallet = useWallet()
+  const [_txStatus, setTxStatus] = useState<TransactionStatus | null>(null)
+  const [isSending, setIsSending] = useState(false)
+
+  const handleSend = async (destination: string, amount: string) => {
+    if (!wallet.address) return
+
+    setIsSending(true)
+    setTxStatus(null)
+
+    try {
+      const hash = await sendPayment(
+        wallet.address,
+        destination,
+        amount,
+        wallet.signTransaction,
+      )
+      setTxStatus({ hash, success: true, error: null })
+      await wallet.refreshBalance()
+    } catch (err) {
+      setTxStatus({
+        hash: null,
+        success: false,
+        error: err instanceof Error ? err.message : 'Transaction failed',
+      })
+    } finally {
+      setIsSending(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -24,10 +60,7 @@ function App() {
         {wallet.isConnected ? (
           <div className="space-y-6">
             <BalanceDisplay balance={wallet.balance} />
-            <SendPaymentForm
-              onSend={async () => {}}
-              isLoading={false}
-            />
+            <SendPaymentForm onSend={handleSend} isLoading={isSending} />
           </div>
         ) : (
           <p className="text-center text-gray-400">
