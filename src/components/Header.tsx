@@ -18,7 +18,7 @@ export default function Header({
   onDisconnect,
 }: HeaderProps) {
   return (
-    <header className="flex items-center justify-between p-4 bg-gray-800">
+    <header className="flex items-center justify-between p-4 bg-gray-800 border-b border-gray-700">
       <h1 className="text-xl font-bold text-white">Stellar Pay</h1>
       <div>
         {isConnected && address ? (

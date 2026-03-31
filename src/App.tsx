@@ -77,6 +77,9 @@ function App() {
           </p>
         )}
       </main>
+      <footer className="text-center p-4 text-gray-600 text-sm">
+        Built on Stellar Testnet
+      </footer>
     </div>
   )
 }
