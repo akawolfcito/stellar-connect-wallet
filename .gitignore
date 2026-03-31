@@ -10,3 +10,7 @@ dist
 
 .DS_Store
 *.local
+
+# playwright
+/test-results
+/playwright-report
