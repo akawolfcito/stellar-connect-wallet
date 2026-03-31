@@ -4,7 +4,6 @@ const APP_URL = 'http://localhost:5173'
 const SCREENSHOT_DIR = './screenshots'
 
 test.use({
-  headless: false,
   viewport: { width: 1280, height: 720 },
 })
 
