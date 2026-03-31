@@ -1,4 +1,5 @@
 import Header from './components/Header'
+import BalanceDisplay from './components/BalanceDisplay'
 import { useWallet } from './hooks/useWallet'
 
 function App() {
@@ -20,7 +21,9 @@ function App() {
           </div>
         )}
         {wallet.isConnected ? (
-          <p className="text-center text-gray-400">Wallet connected</p>
+          <div className="space-y-6">
+            <BalanceDisplay balance={wallet.balance} />
+          </div>
         ) : (
           <p className="text-center text-gray-400">
             Connect your Freighter wallet to get started
